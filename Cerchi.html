@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerchi Colorati</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#111;
+  color:white;
+  font-family:system-ui;
+}
+#circle {
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:gray;
+  margin:20px;
+}
+button,input {
+  font-size:16px;
+  padding:10px;
+  margin:5px;
+  border-radius:8px;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Cerchi random</h2>
+<div id="circle"></div>
+
+<input id="interval" type="number" value="1000" min="100">
+<button onclick="start()">Avvia</button>
+<button onclick="stop()">Ferma</button>
+
+<script>
+const colors=["yellow","green","blue","red"];
+let timer=null;
+
+function rand(){return colors[Math.floor(Math.random()*colors.length)];}
+
+function start(){
+  if(timer) return;
+  document.getElementById("circle").style.background=rand();
+  timer=setInterval(()=>{
+    document.getElementById("circle").style.background=rand();
+  },interval.value);
+}
+
+function stop(){
+  clearInterval(timer);
+  timer=null;
+}
+</script>
+
+</body>
+</html>
